@@ -5,8 +5,8 @@ import com.uce.edu.ec.domain.model.Estudiante;
 public interface EstudianteRepository {
 
     void crearEstudiante(Estudiante estudiante);
-    public Estudiante seleccionarPorId(Integer id);
-
+    Estudiante seleccionarPorId(Integer id);
     void actualizarEstudiante(Estudiante estudiante);
-    public void eliminarPorId(Integer id);
+    void eliminarPorId(Integer id);
+
 }
