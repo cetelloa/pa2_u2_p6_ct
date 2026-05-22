@@ -12,3 +12,20 @@ VALUES(
     'Masculino',
     '2001-02-26'
 );
+
+INSERT INTO profesor(
+    prof_id,
+    prof_nombre,
+    prof_apellido,
+    prof_correo,
+    prof_especialidad,
+    prof_genero
+)
+VALUES(
+    nextval('seq_profesor'),
+    'Ana',
+    'Morales',
+    'ana.morales@uce.edu.ec',
+    'Programación Avanzada',
+    'Femenino'
+);
