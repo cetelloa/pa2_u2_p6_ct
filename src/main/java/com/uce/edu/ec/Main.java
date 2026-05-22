@@ -1,7 +1,6 @@
 package com.uce.edu.ec;
 
-import com.uce.edu.ec.application.service.EstudianteService;
-
+import com.uce.edu.ec.application.service.ProfesorService;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
@@ -19,30 +18,29 @@ public class Main {
     public static class App implements QuarkusApplication {
 
         @Inject
-        private EstudianteService estudianteService;
+        private ProfesorService profesorService;
 
         @Override
         public int run(String... args) throws Exception {
 
             System.out.println("Coneccion a base de datos Postgres!!!");
 
-            // Estudiante estudiante = new Estudiante();
-            // estudiante.setNombre("Juan");
-            // estudiante.setApellido("Perez");
-        
-            // this.estudianteService.guardar(estudiante); // Guarda primero
+            // Profesor profesor = new Profesor();
+            // profesor.setNombre("Grabiela");
+            // profesor.setApellido("Rodriguez");
+            // profesor.setEspecialidad("Anatomia");
+            // profesor.setCorreo("grabielarodriguez@uce.edu.ec");
+            // profesor.setGenero("Femenino");
 
-            // Ahora actualiza usando su ID
-            // Estudiante estudiante1 = this.estudianteService.buscar(2);
-            // if (estudiante1 != null) {
-            // estudiante1.setGenero("Femenino");
-            // this.estudianteService.actualizar(estudiante1);
-            // }
+            // this.profesorService.guardar(profesor);
 
-            // this.estudianteService.eliminar(3);
+            // System.out.println(this.profesorService.buscar(1).getNombre());
 
-            this.estudianteService.buscar(2);
-            System.out.println("Estudiante con ID 2: " + this.estudianteService.buscar(2).getNombre());
+            // Profesor profe = this.profesorService.buscar(1);
+            // profe.setCorreo("cambiocorre@");
+            // this.profesorService.actualizar(profe);
+
+            this.profesorService.eliminar(2);
 
             return 0;
         }
