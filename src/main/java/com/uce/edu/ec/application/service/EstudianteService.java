@@ -1,41 +1,21 @@
 package com.uce.edu.ec.application.service;
 
 import com.uce.edu.ec.domain.model.Estudiante;
-import com.uce.edu.ec.domain.repository.EstudianteRepository;
+import com.uce.edu.ec.domain.repository.GenericRepository;
+import com.uce.edu.ec.infrastructure.repository.EstudianteRepositoryImpl;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 
 @ApplicationScoped
-public class EstudianteService { //casos de uso estudiante
+public class EstudianteService extends GenericService<Estudiante, Integer> {
 
     @Inject
-    private EstudianteRepository estudianteRepository;
+    private EstudianteRepositoryImpl estudianteRepository;
 
-    public void guardar(Estudiante estudiante){
-
-        this.estudianteRepository.crearEstudiante(estudiante);
-
+    @Override
+    protected GenericRepository<Estudiante, Integer> getRepository() {
+        return this.estudianteRepository;
     }
-
-    public void actualizar(Estudiante estudiante){
-
-        this.estudianteRepository.actualizarEstudiante(estudiante);
-
-    }
-
-    public void eliminar(Integer id){
-
-        this.estudianteRepository.eliminarPorId(id);
-
-    }
-
-    public Estudiante buscar(Integer id){
-
-      return this.estudianteRepository.seleccionarPorId(id);
-
-    }
-
-
 
 }
