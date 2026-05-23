@@ -1,11 +1,14 @@
 package com.uce.edu.ec.infrastructure.repository;
 
+import java.util.List;
+
 import com.uce.edu.ec.domain.model.Estudiante;
 import com.uce.edu.ec.domain.repository.EstudianteRepository;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
 import jakarta.transaction.Transactional;
 
 @ApplicationScoped
@@ -32,7 +35,6 @@ public class EstudianteRepositoryImpl implements EstudianteRepository {
     public void actualizarEstudiante(Estudiante estudiante) {
 
         this.em.merge(estudiante);
-        
 
         // merge -> dato ingresado con clave primaria
         // id -> actualizacion de datos
@@ -43,6 +45,35 @@ public class EstudianteRepositoryImpl implements EstudianteRepository {
     public void eliminarPorId(Integer id) {
 
         this.em.remove(this.seleccionarPorId(id));
+
+    }
+
+    @Override
+    public List<Estudiante> seleccionarTodos() {
+
+        // siuempre con un alias y se trabaja con la clase no con la tabla
+        TypedQuery<Estudiante> myQuery = this.em.createQuery("SELECT e from Estudiante e", Estudiante.class);
+        return myQuery.getResultList();
+    }
+
+    @Override
+    public List<Estudiante> seleccionarPorNombre(String nombre) {
+        TypedQuery<Estudiante> myQuery = this.em.createQuery("SELECT e FROM Estudiante e WHERE e.nombre = :nombre1",
+                Estudiante.class);
+        myQuery.setParameter("nombre1", nombre);
+        return myQuery.getResultList();
+
+    }
+
+    @Override
+    public Estudiante seleccionarPorCedula(String cedula) {
+
+        TypedQuery<Estudiante> myQuery = this.em.createQuery("SELECT e FROM Estudiante e WHERE e.cedula = :cedula",
+                Estudiante.class);
+        myQuery.setParameter("cedula", cedula);
+        // return myQuery.getSingleResult();
+       // return myQuery.getResultList().get(0);
+        return myQuery.getResultList().getFirst();
 
     }
 

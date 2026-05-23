@@ -29,7 +29,7 @@ public class Main {
             // Estudiante estudiante = new Estudiante();
             // estudiante.setNombre("Juan");
             // estudiante.setApellido("Perez");
-        
+
             // this.estudianteService.guardar(estudiante); // Guarda primero
 
             // Ahora actualiza usando su ID
@@ -41,8 +41,37 @@ public class Main {
 
             // this.estudianteService.eliminar(3);
 
-            this.estudianteService.buscar(2);
-            System.out.println("Estudiante con ID 2: " + this.estudianteService.buscar(2).getNombre());
+            // this.estudianteService.buscar(2);
+            // System.out.println("Estudiante con ID 2: " +
+            // this.estudianteService.buscar(2).getNombre());
+
+
+
+
+            // this.estudianteService.buscarTodos().forEach(est -> {
+            //     System.out.println(
+            //             "ID: " + est.getId() + ", Nombre: " + est.getNombre() + ", Apellido: " + est.getApellido());
+            // });
+
+            // System.out.println("Imprimir otra forma :");
+            // for (var est : this.estudianteService.buscarTodos()) {
+            //     est.toString();
+            //     System.out.println(est);
+            // }
+
+            // System.out.println("Buscando por nombre 'Carlos':");
+
+            // this.estudianteService.buscarPorNombre("Carlos").forEach(est -> {
+            //     System.out.println(
+            //             "ID: " + est.getId() + ", Nombre: " + est.getNombre() + ", Apellido: " + est.getApellido());
+            // });
+
+            System.out.println("#################################");
+            System.out.println("Buscar por cedula: ");
+            System.out.println(this.estudianteService.seleccionarPorCedula("25554225"));
+
+          //  Esttudiante est = new Estudiante();
+
 
             return 0;
         }

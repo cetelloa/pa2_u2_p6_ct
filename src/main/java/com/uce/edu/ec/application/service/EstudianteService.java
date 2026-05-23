@@ -1,5 +1,7 @@
 package com.uce.edu.ec.application.service;
 
+import java.util.List;
+
 import com.uce.edu.ec.domain.model.Estudiante;
 import com.uce.edu.ec.domain.repository.EstudianteRepository;
 
@@ -33,6 +35,24 @@ public class EstudianteService { //casos de uso estudiante
     public Estudiante buscar(Integer id){
 
       return this.estudianteRepository.seleccionarPorId(id);
+
+    }
+
+    public List<Estudiante> buscarTodos(){
+
+        return this.estudianteRepository.seleccionarTodos();
+
+    }
+
+    public List<Estudiante> buscarPorNombre(String nombre){
+
+        return this.estudianteRepository.seleccionarPorNombre(nombre);
+
+    }
+    
+    public Estudiante seleccionarPorCedula(String cedula){
+
+        return this.estudianteRepository.seleccionarPorCedula(cedula);
 
     }
 
