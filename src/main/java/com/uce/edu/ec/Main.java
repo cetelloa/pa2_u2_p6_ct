@@ -1,6 +1,7 @@
 package com.uce.edu.ec;
 
-import com.uce.edu.ec.application.service.EstudianteService;
+import com.uce.edu.ec.application.service.ProfesorService;
+import com.uce.edu.ec.domain.model.Profesor;
 
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
@@ -19,7 +20,7 @@ public class Main {
     public static class App implements QuarkusApplication {
 
         @Inject
-        private EstudianteService estudianteService;
+        private ProfesorService profesorService;
 
         @Override
         public int run(String... args) throws Exception {
@@ -45,32 +46,54 @@ public class Main {
             // System.out.println("Estudiante con ID 2: " +
             // this.estudianteService.buscar(2).getNombre());
 
-
-
-
             // this.estudianteService.buscarTodos().forEach(est -> {
-            //     System.out.println(
-            //             "ID: " + est.getId() + ", Nombre: " + est.getNombre() + ", Apellido: " + est.getApellido());
+            // System.out.println(
+            // "ID: " + est.getId() + ", Nombre: " + est.getNombre() + ", Apellido: " +
+            // est.getApellido());
             // });
 
             // System.out.println("Imprimir otra forma :");
             // for (var est : this.estudianteService.buscarTodos()) {
-            //     est.toString();
-            //     System.out.println(est);
+            // est.toString();
+            // System.out.println(est);
             // }
 
             // System.out.println("Buscando por nombre 'Carlos':");
 
             // this.estudianteService.buscarPorNombre("Carlos").forEach(est -> {
-            //     System.out.println(
-            //             "ID: " + est.getId() + ", Nombre: " + est.getNombre() + ", Apellido: " + est.getApellido());
+            // System.out.println(
+            // "ID: " + est.getId() + ", Nombre: " + est.getNombre() + ", Apellido: " +
+            // est.getApellido());
             // });
 
-            System.out.println("#################################");
-            System.out.println("Buscar por cedula: ");
-            System.out.println(this.estudianteService.seleccionarPorCedula("25554225"));
+            // System.out.println("#################################");
+            // System.out.println("Buscar por cedula: ");
+            // System.out.println(this.estudianteService.seleccionarPorCedula("25554225"));
 
-          //  Esttudiante est = new Estudiante();
+            // Esttudiante est = new Estudiante();
+
+            // this.profesorService.buscarTodos().forEach(prof -> {
+            //     System.out.println(
+            //             "ID: " + prof.getId() + ", Nombre: " + prof.getNombre() + ", Apellido: " + prof.getApellido()
+            //                     + ", Especialidad: " + prof.getEspecialidad() + ", Materia: " + prof.getMateria()
+            //                     + ", Email: " + prof.getEmail());
+            // });
+
+            Profesor prof = this.profesorService.buscarPorId(3);
+            prof.setSalario(300.00);
+            this.profesorService.actualizar(prof);
+
+            System.out.println("BUSQUEDA POR SALARIO");
+            
+            System.out.println(this.profesorService.buscarPorSalario(300));
+
+            this.profesorService.buscarPorIniciales("Je").forEach(prof2 -> {
+                System.out.println(
+                        "ID: " + prof2.getId() + ", Nombre: " + prof2.getNombre() + ", Apellido: " + prof2.getApellido()
+                                + ", Especialidad: " + prof2.getEspecialidad() + ", Materia: " + prof2.getMateria()
+                                + ", Email: " + prof2.getEmail());
+            });
+
 
 
             return 0;

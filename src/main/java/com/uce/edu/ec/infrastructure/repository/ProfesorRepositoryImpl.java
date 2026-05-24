@@ -1,0 +1,70 @@
+package com.uce.edu.ec.infrastructure.repository;
+
+import java.util.List;
+
+import com.uce.edu.ec.domain.model.Profesor;
+import com.uce.edu.ec.domain.repository.ProfesorRepository;
+
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
+
+@ApplicationScoped
+public class ProfesorRepositoryImpl extends GenericRepositoryImpl<Profesor, Integer>
+        implements ProfesorRepository {
+
+    @Inject
+    private EntityManager em;
+
+    @Override
+    protected Class<Profesor> getEntityClass() {
+        return Profesor.class;
+    }
+
+    @Override
+    protected String getEntityName() {
+        return "Profesor";
+    }
+
+    @Override
+    public Profesor seleccionarPorEspecialidad(String especialidad) {
+        TypedQuery<Profesor> query = this.em.createQuery(
+                "SELECT p FROM Profesor p WHERE p.especialidad = :especialidad", Profesor.class);
+        query.setParameter("especialidad", especialidad);
+        return query.getSingleResult();
+    }
+
+    @Override
+    public Profesor buscarPorEmail(String email) {
+        TypedQuery<Profesor> query = this.em.createQuery(
+                "SELECT p FROM Profesor p WHERE p.email = :email", Profesor.class);
+        query.setParameter("email", email);
+        return query.getSingleResult();
+    }
+
+    @Override
+    public List<Profesor> buscarPorMateria(String materia) {
+        TypedQuery<Profesor> query = this.em.createQuery(
+                "SELECT p FROM Profesor p WHERE p.materia = :materia", Profesor.class);
+        query.setParameter("materia", materia);
+        return query.getResultList();
+    }
+
+    @Override
+    public List<Profesor> buscarPorSalario(double salario) {
+        TypedQuery<Profesor> query = this.em.createQuery(
+                "SELECT p FROM Profesor p WHERE p.salario = :salario", Profesor.class);
+        query.setParameter("salario", salario);
+        return query.getResultList();
+    }
+
+    @Override
+    public List<Profesor> buscarPorIniciales(String iniciales) {
+        TypedQuery<Profesor> query = this.em.createQuery(
+                "SELECT p FROM Profesor p WHERE p.nombre LIKE :iniciales OR p.apellido LIKE :iniciales", Profesor.class);
+        query.setParameter("iniciales", iniciales + "%");
+        return query.getResultList();
+    }
+
+}

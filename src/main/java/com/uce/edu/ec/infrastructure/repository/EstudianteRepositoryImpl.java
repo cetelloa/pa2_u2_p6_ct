@@ -9,18 +9,18 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.TypedQuery;
-import jakarta.transaction.Transactional;
+
 
 @ApplicationScoped
-@Transactional
-public class EstudianteRepositoryImpl implements EstudianteRepository {
+public class EstudianteRepositoryImpl extends GenericRepositoryImpl<Estudiante, Integer>
+        implements EstudianteRepository {
 
     // Principal gestor que gestiona e implementa url (CRUD) de la base de datos
     @Inject
     private EntityManager em;
 
     @Override
-    public void crearEstudiante(Estudiante estudiante) {
+    public void crear(Estudiante estudiante) {
         this.em.persist(estudiante);
     }
 
@@ -32,7 +32,7 @@ public class EstudianteRepositoryImpl implements EstudianteRepository {
     }
 
     @Override
-    public void actualizarEstudiante(Estudiante estudiante) {
+    public void actualizar(Estudiante estudiante) {
 
         this.em.merge(estudiante);
 
@@ -72,9 +72,19 @@ public class EstudianteRepositoryImpl implements EstudianteRepository {
                 Estudiante.class);
         myQuery.setParameter("cedula", cedula);
         // return myQuery.getSingleResult();
-       // return myQuery.getResultList().get(0);
+        // return myQuery.getResultList().get(0);
         return myQuery.getResultList().getFirst();
 
+    }
+
+    @Override
+    protected Class<Estudiante> getEntityClass() {
+        return Estudiante.class;
+    }
+
+    @Override
+    protected String getEntityName() {
+        return "Estudiante";
     }
 
 }

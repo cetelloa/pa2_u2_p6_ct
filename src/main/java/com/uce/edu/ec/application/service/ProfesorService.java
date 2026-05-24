@@ -1,0 +1,43 @@
+package com.uce.edu.ec.application.service;
+
+import java.util.List;
+
+import com.uce.edu.ec.domain.model.Profesor;
+import com.uce.edu.ec.domain.repository.GenericRepository;
+import com.uce.edu.ec.domain.repository.ProfesorRepository;
+
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
+
+@ApplicationScoped
+public class ProfesorService extends GenericService<Profesor, Integer> {
+
+    @Inject
+    private ProfesorRepository profesorRepository;
+
+    @Override
+    protected GenericRepository<Profesor, Integer> getRepository() {
+        return profesorRepository;
+    }
+
+    public Profesor seleccionarPorEspecialidad(String especialidad) {
+        return this.profesorRepository.seleccionarPorEspecialidad(especialidad);
+    }
+
+    public Profesor buscarPorEmail(String email) {
+        return this.profesorRepository.buscarPorEmail(email);
+    }
+
+    public java.util.List<Profesor> buscarPorMateria(String materia) {
+        return this.profesorRepository.buscarPorMateria(materia);
+    }
+
+    public List<Profesor> buscarPorSalario(double salario) {
+        return this.profesorRepository.buscarPorSalario(salario);
+    }
+
+    public List<Profesor> buscarPorIniciales(String iniciales) {
+        return this.profesorRepository.buscarPorIniciales(iniciales);
+    }
+
+}
