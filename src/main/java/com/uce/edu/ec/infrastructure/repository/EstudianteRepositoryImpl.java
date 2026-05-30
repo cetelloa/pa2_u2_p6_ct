@@ -74,13 +74,14 @@ public class EstudianteRepositoryImpl implements EstudianteRepository {
                 Estudiante.class);
         myQuery.setParameter("cedula", cedula);
         // return myQuery.getSingleResult();
-       // return myQuery.getResultList().get(0);
+        // return myQuery.getResultList().get(0);
         return myQuery.getResultList().getFirst();
 
     }
 
-    //NamedQuery
+    // NamedQuery
     @Override
+    @SuppressWarnings("unchecked")
     public List<Estudiante> seleccionarPorGenero(String genero) {
 
         Query myQuery = this.em.createNamedQuery("Estudiante.buscarPorGenero");
@@ -100,7 +101,7 @@ public class EstudianteRepositoryImpl implements EstudianteRepository {
 
     @Override
     public List<Estudiante> seleccionarPorRangoFecha(LocalDate inicio, LocalDate fin) {
-    
+
         TypedQuery<Estudiante> myQuery = this.em.createNamedQuery("Estudiante.buscarPorRangoFecha", Estudiante.class);
         myQuery.setParameter("inicio", inicio);
         myQuery.setParameter("fin", fin);
@@ -109,9 +110,19 @@ public class EstudianteRepositoryImpl implements EstudianteRepository {
 
     @Override
     public Long selccionarContar() {
-    
+
         TypedQuery<Long> myQuery = this.em.createNamedQuery("Estudiante.contar", Long.class);
         return myQuery.getSingleResult();
+    }
+
+    // NativeQuery
+
+    @Override
+    public List<Estudiante> seleccionarTodosNative() {
+        Query myQuery = this.em.createNativeQuery("SELECT * FROM estudiante",
+                Estudiante.class);
+        return myQuery.getResultList();
+
     }
 
 }

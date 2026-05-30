@@ -68,14 +68,18 @@ public class EstudianteService { // casos de uso estudiante
         return this.estudianteRepository.seleccionarPorGeneroTyped(genero);
     }
 
-        public List<Estudiante> seleccionarPorRangoFecha(LocalDate inicio, LocalDate fin) {
-    
-            return this.estudianteRepository.seleccionarPorRangoFecha(inicio, fin);
-    
-        }
+    public List<Estudiante> seleccionarPorRangoFecha(LocalDate inicio, LocalDate fin) {
+
+        return this.estudianteRepository.seleccionarPorRangoFecha(inicio, fin);
+
+    }
 
     public Long contar() {
         return this.estudianteRepository.selccionarContar();
+    }
+
+    public List<Estudiante> seleccionarTodosNative() {
+        return this.estudianteRepository.seleccionarTodosNative();
     }
 
 }

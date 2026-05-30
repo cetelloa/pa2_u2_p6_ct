@@ -28,4 +28,6 @@ public interface EstudianteRepository {
     List<Estudiante> seleccionarPorRangoFecha(LocalDate inicio, LocalDate fin);
 
     Long selccionarContar();
+    //native
+    List<Estudiante> seleccionarTodosNative();
 }

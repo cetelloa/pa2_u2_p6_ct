@@ -100,6 +100,11 @@ public class Main {
             System.out.println("#################################");
             System.out.println("Contar estudiantes: " + this.estudianteService.contar());
 
+
+            System.out.println("#################################");
+
+            this.estudianteService.seleccionarTodosNative().forEach(System.out::println);
+
             return 0;
         }
     }
