@@ -1,5 +1,7 @@
 package com.uce.edu.ec;
 
+import java.time.LocalDate;
+
 import com.uce.edu.ec.application.service.EstudianteService;
 
 import io.quarkus.runtime.Quarkus;
@@ -45,33 +47,58 @@ public class Main {
             // System.out.println("Estudiante con ID 2: " +
             // this.estudianteService.buscar(2).getNombre());
 
-
-
-
             // this.estudianteService.buscarTodos().forEach(est -> {
-            //     System.out.println(
-            //             "ID: " + est.getId() + ", Nombre: " + est.getNombre() + ", Apellido: " + est.getApellido());
+            // System.out.println(
+            // "ID: " + est.getId() + ", Nombre: " + est.getNombre() + ", Apellido: " +
+            // est.getApellido());
             // });
 
             // System.out.println("Imprimir otra forma :");
             // for (var est : this.estudianteService.buscarTodos()) {
-            //     est.toString();
-            //     System.out.println(est);
+            // est.toString();
+            // System.out.println(est);
             // }
 
             // System.out.println("Buscando por nombre 'Carlos':");
 
             // this.estudianteService.buscarPorNombre("Carlos").forEach(est -> {
-            //     System.out.println(
-            //             "ID: " + est.getId() + ", Nombre: " + est.getNombre() + ", Apellido: " + est.getApellido());
+            // System.out.println(
+            // "ID: " + est.getId() + ", Nombre: " + est.getNombre() + ", Apellido: " +
+            // est.getApellido());
             // });
 
+            // System.out.println("#################################");
+            // System.out.println("Buscar por cedula: ");
+            // System.out.println(this.estudianteService.seleccionarPorCedula("25554225"));
+
+            // Esttudiante est = new Estudiante();
+
+            this.estudianteService.seleccionarPorGenero("Masculino").forEach(est -> {
+                System.out.println(
+                        "ID: " + est.getId() + ", Nombre: " + est.getNombre() + ", Apellido: " + est.getApellido()
+                                + ", Genero: " + est.getGenero());
+            });
+
             System.out.println("#################################");
-            System.out.println("Buscar por cedula: ");
-            System.out.println(this.estudianteService.seleccionarPorCedula("25554225"));
 
-          //  Esttudiante est = new Estudiante();
+            this.estudianteService.seleccionarPorGeneroTyped("Femenino").forEach(est -> {
+                System.out.println(
+                        "ID: " + est.getId() + ", Nombre: " + est.getNombre() + ", Apellido: " + est.getApellido()
+                                + ", Genero: " + est.getGenero());
+            });
 
+            System.out.println("#################################");
+            this.estudianteService.seleccionarPorRangoFecha(LocalDate.of(1990, 1, 1), LocalDate.of(2000, 12, 31))
+                    .forEach(est -> {
+                        System.out.println(
+                                "ID: " + est.getId() + ", Nombre: " + est.getNombre() + ", Apellido: "
+                                        + est.getApellido()
+                                        + ", Fecha Nacimiento: " + est.getFechaNacimiento());
+                    });
+
+
+            System.out.println("#################################");
+            System.out.println("Contar estudiantes: " + this.estudianteService.contar());
 
             return 0;
         }
