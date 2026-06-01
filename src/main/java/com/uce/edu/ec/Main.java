@@ -1,7 +1,6 @@
 package com.uce.edu.ec;
 
 import com.uce.edu.ec.application.service.ProfesorService;
-import com.uce.edu.ec.domain.model.Profesor;
 
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
@@ -79,20 +78,43 @@ public class Main {
             //                     + ", Email: " + prof.getEmail());
             // });
 
-            Profesor prof = this.profesorService.buscarPorId(3);
-            prof.setSalario(300.00);
-            this.profesorService.actualizar(prof);
+            // Profesor prof = this.profesorService.buscarPorId(3);
+            // prof.setSalario(300.00);
+            // this.profesorService.actualizar(prof);
 
-            System.out.println("BUSQUEDA POR SALARIO");
+            // System.out.println("BUSQUEDA POR SALARIO");
             
-            System.out.println(this.profesorService.buscarPorSalario(300));
+            // System.out.println(this.profesorService.buscarPorSalario(300));
 
-            this.profesorService.buscarPorIniciales("Je").forEach(prof2 -> {
+            // this.profesorService.buscarPorIniciales("Je").forEach(prof2 -> {
+            //     System.out.println(
+            //             "ID: " + prof2.getId() + ", Nombre: " + prof2.getNombre() + ", Apellido: " + prof2.getApellido()
+            //                     + ", Especialidad: " + prof2.getEspecialidad() + ", Materia: " + prof2.getMateria()
+            //                     + ", Email: " + prof2.getEmail());
+            // });
+            this.profesorService.seleccionarPorGenero("Masculino").forEach(prof3 -> {
                 System.out.println(
-                        "ID: " + prof2.getId() + ", Nombre: " + prof2.getNombre() + ", Apellido: " + prof2.getApellido()
-                                + ", Especialidad: " + prof2.getEspecialidad() + ", Materia: " + prof2.getMateria()
-                                + ", Email: " + prof2.getEmail());
+                        "ID: " + prof3.getId() + ", Nombre: " + prof3.getNombre() + ", Apellido: " + prof3.getApellido()
+                                + ", Especialidad: " + prof3.getEspecialidad() + ", Materia: " + prof3.getMateria()
+                                + ", Email: " + prof3.getEmail());
             });
+
+            this.profesorService.seleccionarPorGeneroTyped("Femenino").forEach(prof3 -> {
+                System.out.println(
+                        "ID: " + prof3.getId() + ", Nombre: " + prof3.getNombre() + ", Apellido: " + prof3.getApellido()
+                                + ", Especialidad: " + prof3.getEspecialidad() + ", Materia: " + prof3.getMateria()
+                                + ", Email: " + prof3.getEmail());
+            });
+
+            this.profesorService.seleccionarPorRangoFecha(java.time.LocalDate.of(1980, 1, 1),
+                    java.time.LocalDate.of(1990, 12, 31)).forEach(prof4 -> {
+                        System.out.println(
+                                "ID: " + prof4.getId() + ", Nombre: " + prof4.getNombre() + ", Apellido: " + prof4.getApellido()
+                                        + ", Especialidad: " + prof4.getEspecialidad() + ", Materia: " + prof4.getMateria()
+                                        + ", Email: " + prof4.getEmail());
+                    });
+
+                   System.out.println("Total de profesores: " + this.profesorService.seleccionarContar());
 
 
 

@@ -1,5 +1,6 @@
 package com.uce.edu.ec.infrastructure.repository;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import com.uce.edu.ec.domain.model.Profesor;
@@ -8,6 +9,7 @@ import com.uce.edu.ec.domain.repository.ProfesorRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped
@@ -66,5 +68,42 @@ public class ProfesorRepositoryImpl extends GenericRepositoryImpl<Profesor, Inte
         query.setParameter("iniciales", iniciales + "%");
         return query.getResultList();
     }
+
+
+     //NamedQuery
+    @Override
+    public List<Profesor> seleccionarPorGenero(String genero) {
+
+        Query myQuery = this.em.createNamedQuery("Profesor.buscarPorGenero");
+        myQuery.setParameter("genero", genero);
+        return myQuery.getResultList();
+
+    }
+
+    @Override
+    public List<Profesor> seleccionarPorGeneroTyped(String genero) {
+
+        TypedQuery<Profesor> myQuery = this.em.createNamedQuery("Profesor.buscarPorGenero", Profesor.class);
+        myQuery.setParameter("genero", genero);
+        return myQuery.getResultList();
+
+    }
+
+    @Override
+    public List<Profesor> seleccionarPorRangoFecha(LocalDate inicio, LocalDate fin) {
+    
+        TypedQuery<Profesor> myQuery = this.em.createNamedQuery("Profesor.buscarPorRangoFecha", Profesor.class);
+        myQuery.setParameter("inicio", inicio);
+        myQuery.setParameter("fin", fin);
+        return myQuery.getResultList();
+    }
+
+    @Override
+    public Long seleccionarContar() {
+    
+        TypedQuery<Long> myQuery = this.em.createNamedQuery("Profesor.contar", Long.class);
+        return myQuery.getSingleResult();
+    }
+
 
 }

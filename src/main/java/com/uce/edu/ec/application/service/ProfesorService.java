@@ -40,4 +40,20 @@ public class ProfesorService extends GenericService<Profesor, Integer> {
         return this.profesorRepository.buscarPorIniciales(iniciales);
     }
 
+    public List<Profesor> seleccionarPorGenero(String genero) {
+        return this.profesorRepository.seleccionarPorGenero(genero);
+    }
+
+    public List<Profesor> seleccionarPorGeneroTyped(String genero) {
+        return this.profesorRepository.seleccionarPorGeneroTyped(genero);
+    }
+
+    public List<Profesor> seleccionarPorRangoFecha(java.time.LocalDate inicio, java.time.LocalDate fin) {
+        return this.profesorRepository.seleccionarPorRangoFecha(inicio, fin);
+    }
+
+    public Long seleccionarContar() {
+        return this.profesorRepository.seleccionarContar();
+    }
+
 }
