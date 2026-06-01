@@ -56,4 +56,22 @@ public class ProfesorService extends GenericService<Profesor, Integer> {
         return this.profesorRepository.seleccionarContar();
     }
 
+    //native queries
+
+    public List<Profesor> seleccionarTodosNative() {
+        return this.profesorRepository.seleccionarTodosNative();
+    }
+
+    public List<Profesor> seleccionarPorRangoSalarioNative(Double salarioMin, Double salarioMax) {
+        return this.profesorRepository.seleccionarPorRangoSalarioNative(salarioMin, salarioMax);
+    }
+
+    public List<Profesor> seleccionarPorNombreLikeNative(String nombre) {
+        return this.profesorRepository.seleccionarPorNombreLikeNative(nombre);
+    }
+
+    public List<Profesor> seleccionarTodosOrdenadoSalarioNative() {
+        return this.profesorRepository.seleccionarTodosOrdenadoSalarioNative();
+    }
+
 }

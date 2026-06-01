@@ -105,5 +105,43 @@ public class ProfesorRepositoryImpl extends GenericRepositoryImpl<Profesor, Inte
         return myQuery.getSingleResult();
     }
 
+        //native queries
+
+    @Override
+    public List<Profesor> seleccionarTodosNative() {
+   
+        Query myQuery = this.em.createNativeQuery("SELECT * FROM profesor",
+                Profesor.class);
+        return myQuery.getResultList();
+
+    }
+
+    @Override
+    public List<Profesor> seleccionarPorRangoSalarioNative(Double salarioMin, Double salarioMax) {
+        Query myQuery = this.em.createNativeQuery(
+                "SELECT * FROM profesor WHERE prof_salario BETWEEN ? AND ?",
+                Profesor.class);
+        myQuery.setParameter(1, salarioMin);
+        myQuery.setParameter(2, salarioMax);
+        return myQuery.getResultList();
+    }
+
+    @Override
+    public List<Profesor> seleccionarPorNombreLikeNative(String nombre) {
+        Query myQuery = this.em.createNativeQuery(
+                "SELECT * FROM profesor WHERE prof_nombre LIKE ?",
+                Profesor.class);
+        myQuery.setParameter(1, nombre + "%");
+        return myQuery.getResultList();
+    }
+
+    @Override
+    public List<Profesor> seleccionarTodosOrdenadoSalarioNative() {
+        Query myQuery = this.em.createNativeQuery(
+                "SELECT * FROM profesor ORDER BY prof_salario DESC",
+                Profesor.class);
+        return myQuery.getResultList();
+    }
+
 
 }

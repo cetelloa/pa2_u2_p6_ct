@@ -3,7 +3,6 @@ package com.uce.edu.ec.domain.repository;
 import java.time.LocalDate;
 import java.util.List;
 
-import com.uce.edu.ec.domain.model.Estudiante;
 import com.uce.edu.ec.domain.model.Profesor;
 
 public interface ProfesorRepository extends GenericRepository<Profesor, Integer> {
@@ -25,4 +24,14 @@ public interface ProfesorRepository extends GenericRepository<Profesor, Integer>
     List<Profesor> seleccionarPorRangoFecha(LocalDate inicio, LocalDate fin);
 
     Long seleccionarContar();
+
+    //native
+
+    List<Profesor> seleccionarTodosNative();
+
+    List<Profesor> seleccionarPorRangoSalarioNative(Double salarioMin, Double salarioMax);
+
+    List<Profesor> seleccionarPorNombreLikeNative(String nombre);
+
+    List<Profesor> seleccionarTodosOrdenadoSalarioNative();
 }
