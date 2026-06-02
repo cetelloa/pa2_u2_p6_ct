@@ -30,4 +30,14 @@ public interface EstudianteRepository {
     Long selccionarContar();
     //native
     List<Estudiante> seleccionarTodosNative();
+
+    //criteria
+    List<Estudiante> seleccionarTodosCriteria();
+
+    List<Estudiante> seleccionarPorNombreCriteria(String nombre);
+
+
+    List<Estudiante> seleccionarDinamicoCriteria(String nombre, String apellido);
+
+
 }

@@ -1,7 +1,5 @@
 package com.uce.edu.ec;
 
-import java.time.LocalDate;
-
 import com.uce.edu.ec.application.service.EstudianteService;
 
 import io.quarkus.runtime.Quarkus;
@@ -73,39 +71,54 @@ public class Main {
 
             // Esttudiante est = new Estudiante();
 
-            this.estudianteService.seleccionarPorGenero("Masculino").forEach(est -> {
-                System.out.println(
-                        "ID: " + est.getId() + ", Nombre: " + est.getNombre() + ", Apellido: " + est.getApellido()
-                                + ", Genero: " + est.getGenero());
-            });
+            // this.estudianteService.seleccionarPorGenero("Masculino").forEach(est -> {
+            //     System.out.println(
+            //             "ID: " + est.getId() + ", Nombre: " + est.getNombre() + ", Apellido: " + est.getApellido()
+            //                     + ", Genero: " + est.getGenero());
+            // });
+
+            // System.out.println("#################################");
+
+            // this.estudianteService.seleccionarPorGeneroTyped("Femenino").forEach(est -> {
+            //     System.out.println(
+            //             "ID: " + est.getId() + ", Nombre: " + est.getNombre() + ", Apellido: " + est.getApellido()
+            //                     + ", Genero: " + est.getGenero());
+            // });
+
+            // System.out.println("#################################");
+            // this.estudianteService.seleccionarPorRangoFecha(LocalDate.of(1990, 1, 1), LocalDate.of(2000, 12, 31))
+            //         .forEach(est -> {
+            //             System.out.println(
+            //                     "ID: " + est.getId() + ", Nombre: " + est.getNombre() + ", Apellido: "
+            //                             + est.getApellido()
+            //                             + ", Fecha Nacimiento: " + est.getFechaNacimiento());
+            //         });
+
+
+            // System.out.println("#################################");
+            // System.out.println("Contar estudiantes: " + this.estudianteService.contar());
+
+
+            // System.out.println("#################################");
+
+            // this.estudianteService.seleccionarTodosNative().forEach(System.out::println);
+
+
+            // this.estudianteService.seleccionarTodosCriteria().forEach(System.out::println);
+
+            // System.out.println("#################################");
+            // this.estudianteService.seleccionarPorNombreCriteria("Carlos").forEach(System.out::println);
 
             System.out.println("#################################");
-
-            this.estudianteService.seleccionarPorGeneroTyped("Femenino").forEach(est -> {
-                System.out.println(
-                        "ID: " + est.getId() + ", Nombre: " + est.getNombre() + ", Apellido: " + est.getApellido()
-                                + ", Genero: " + est.getGenero());
-            });
-
+            this.estudianteService.seleccionarDinamicoCriteria("Carlos", "Perez").forEach(System.out::println);
             System.out.println("#################################");
-            this.estudianteService.seleccionarPorRangoFecha(LocalDate.of(1990, 1, 1), LocalDate.of(2000, 12, 31))
-                    .forEach(est -> {
-                        System.out.println(
-                                "ID: " + est.getId() + ", Nombre: " + est.getNombre() + ", Apellido: "
-                                        + est.getApellido()
-                                        + ", Fecha Nacimiento: " + est.getFechaNacimiento());
-                    });
-
-
+            this.estudianteService.seleccionarDinamicoCriteria(null, "Perez").forEach(System.out::println);
+            System.out.println("#################################");    
+            this.estudianteService.seleccionarDinamicoCriteria("Carlos", null).forEach(System.out::println);
             System.out.println("#################################");
-            System.out.println("Contar estudiantes: " + this.estudianteService.contar());
-
-
-            System.out.println("#################################");
-
-            this.estudianteService.seleccionarTodosNative().forEach(System.out::println);
-
-            return 0;
+            this.estudianteService.seleccionarDinamicoCriteria(null, null).forEach(System.out::println);
+            
+        return 0;
         }
     }
 
