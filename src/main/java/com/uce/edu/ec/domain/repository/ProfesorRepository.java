@@ -34,4 +34,13 @@ public interface ProfesorRepository extends GenericRepository<Profesor, Integer>
     List<Profesor> seleccionarPorNombreLikeNative(String nombre);
 
     List<Profesor> seleccionarTodosOrdenadoSalarioNative();
+
+
+    //criteria 
+
+    List<Profesor> seleccionarTodosCriteria();
+
+    List<Profesor> seleccionarPorNombreCriteria(String nombre);
+
+    List<Profesor> seleccionarDinamicoCriteria(String nombre, String apellido);
 }

@@ -2,6 +2,7 @@ package com.uce.edu.ec.application.service;
 
 import java.util.List;
 
+import com.uce.edu.ec.domain.model.Estudiante;
 import com.uce.edu.ec.domain.model.Profesor;
 import com.uce.edu.ec.domain.repository.GenericRepository;
 import com.uce.edu.ec.domain.repository.ProfesorRepository;
@@ -72,6 +73,18 @@ public class ProfesorService extends GenericService<Profesor, Integer> {
 
     public List<Profesor> seleccionarTodosOrdenadoSalarioNative() {
         return this.profesorRepository.seleccionarTodosOrdenadoSalarioNative();
+    }
+    //criteria
+    public List<Profesor> seleccionarTodosCriteria() {
+        return this.profesorRepository.seleccionarTodosCriteria();
+    }
+
+    public List<Profesor> seleccionarPorNombreCriteria(String nombre) {
+        return this.profesorRepository.seleccionarPorNombreCriteria(nombre);
+    }
+
+    public List<Profesor> seleccionarDinamicoCriteria(String nombre, String apellido) {
+        return this.profesorRepository.seleccionarDinamicoCriteria(nombre, apellido);
     }
 
 }

@@ -1,6 +1,7 @@
 package com.uce.edu.ec.infrastructure.repository;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 import com.uce.edu.ec.domain.model.Profesor;
@@ -11,6 +12,10 @@ import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 
 @ApplicationScoped
 public class ProfesorRepositoryImpl extends GenericRepositoryImpl<Profesor, Integer>
@@ -141,6 +146,63 @@ public class ProfesorRepositoryImpl extends GenericRepositoryImpl<Profesor, Inte
                 "SELECT * FROM profesor ORDER BY prof_salario DESC",
                 Profesor.class);
         return myQuery.getResultList();
+    }
+
+    //criteria queries
+     @Override
+    public List<Profesor> seleccionarTodosCriteria() {
+
+        CriteriaBuilder cb = this.em.getCriteriaBuilder();
+
+        CriteriaQuery<Profesor> myQuery = cb.createQuery(Profesor.class);
+
+        Root<Profesor> root = myQuery.from(Profesor.class);
+
+        myQuery.select(root);
+
+        TypedQuery<Profesor> query = this.em.createQuery(myQuery);
+
+        return query.getResultList();
+
+    }
+
+    @Override
+    public List<Profesor> seleccionarPorNombreCriteria(String nombre) {
+        CriteriaBuilder cb = this.em.getCriteriaBuilder();
+        CriteriaQuery<Profesor> myQuery = cb.createQuery(Profesor.class);
+        Root<Profesor> root = myQuery.from(Profesor.class);
+        
+        Predicate predicado1 = cb.equal(root.get("nombre"), nombre);
+        myQuery.select(root).where(predicado1);
+        TypedQuery<Profesor> query = this.em.createQuery(myQuery);
+
+        return query.getResultList();
+
+    }
+
+    @Override
+    public List<Profesor> seleccionarDinamicoCriteria(String nombre, String apellido) {
+
+        CriteriaBuilder cb = this.em.getCriteriaBuilder();
+        CriteriaQuery<Profesor> myQuery = cb.createQuery(Profesor.class);
+        Root<Profesor> root = myQuery.from(Profesor.class);
+
+        List<Predicate> predicados = new ArrayList<>();
+
+        if (nombre != null) {
+            Predicate predicado1 = cb.equal(root.get("nombre"), nombre);
+            predicados.add(predicado1);
+        }
+
+        if (apellido != null) {
+            Predicate predicado2 = cb.equal(root.get("apellido"), apellido);
+            predicados.add(predicado2);
+        }
+
+        myQuery.select(root).where(predicados);
+        TypedQuery<Profesor> query = this.em.createQuery(myQuery);
+
+        return query.getResultList();
     }
 
 
