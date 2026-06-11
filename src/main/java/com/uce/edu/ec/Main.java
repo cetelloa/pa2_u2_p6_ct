@@ -1,6 +1,10 @@
 package com.uce.edu.ec;
 
+import java.time.LocalDateTime;
+
+import com.uce.edu.ec.application.service.CiudadanoService;
 import com.uce.edu.ec.application.service.EstudianteService;
+import com.uce.edu.ec.domain.model.Ciudadano;
 
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
@@ -20,6 +24,9 @@ public class Main {
 
         @Inject
         private EstudianteService estudianteService;
+
+        @Inject
+        private CiudadanoService ciudadanoService;
 
         @Override
         public int run(String... args) throws Exception {
@@ -109,15 +116,24 @@ public class Main {
             // System.out.println("#################################");
             // this.estudianteService.seleccionarPorNombreCriteria("Carlos").forEach(System.out::println);
 
-            System.out.println("#################################");
-            this.estudianteService.seleccionarDinamicoCriteria("Carlos", "Perez").forEach(System.out::println);
-            System.out.println("#################################");
-            this.estudianteService.seleccionarDinamicoCriteria(null, "Perez").forEach(System.out::println);
-            System.out.println("#################################");    
-            this.estudianteService.seleccionarDinamicoCriteria("Carlos", null).forEach(System.out::println);
-            System.out.println("#################################");
-            this.estudianteService.seleccionarDinamicoCriteria(null, null).forEach(System.out::println);
+            // System.out.println("#################################");
+            // this.estudianteService.seleccionarDinamicoCriteria("Carlos", "Perez").forEach(System.out::println);
+            // System.out.println("#################################");
+            // this.estudianteService.seleccionarDinamicoCriteria(null, "Perez").forEach(System.out::println);
+            // System.out.println("#################################");    
+            // this.estudianteService.seleccionarDinamicoCriteria("Carlos", null).forEach(System.out::println);
+            // System.out.println("#################################");
+            // this.estudianteService.seleccionarDinamicoCriteria(null, null).forEach(System.out::println);
             
+
+            Ciudadano ciudadano = new Ciudadano();
+            ciudadano.setNombre("Maria");
+            ciudadano.setFechaNacimiento(LocalDateTime.now().minusYears(30));
+
+
+            this.ciudadanoService.crearCiudadano(ciudadano);
+            
+
         return 0;
         }
     }

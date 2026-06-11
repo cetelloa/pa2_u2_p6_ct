@@ -122,6 +122,7 @@ public class EstudianteRepositoryImpl implements EstudianteRepository {
 
     // NativeQuery
 
+    @SuppressWarnings("unchecked")
     @Override
     public List<Estudiante> seleccionarTodosNative() {
         Query myQuery = this.em.createNativeQuery("SELECT * FROM estudiante",
