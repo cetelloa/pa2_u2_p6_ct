@@ -7,6 +7,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 import lombok.Getter;
@@ -33,13 +34,15 @@ public class Estudiante {
     private LocalDate fechaNacimiento;
     @Column(name = "estu_genero")
     private String genero;
-    @Override
 
+    // Relación One-to-One inversa: Un estudiante tiene un profesor tutor
+    @OneToOne(mappedBy = "estudianteAsignado")
+    private Profesor profesorTutor;
+
+    @Override
     public String toString() {
         return "Estudiante [id=" + id + ", nombre=" + nombre + ", apellido=" + apellido + ", fechaNacimiento="
                 + fechaNacimiento + ", genero=" + genero + ", cedula=" + cedula+"]";
     }
-
-    
 
 }

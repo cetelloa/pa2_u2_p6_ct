@@ -7,8 +7,10 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
 import jakarta.persistence.NamedQueries;
 import jakarta.persistence.NamedQuery;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 import lombok.Getter;
@@ -50,5 +52,10 @@ public class Profesor {
     private String genero;
     @Column(name = "prof_fecha_nacimiento")
     private LocalDate fechaNacimiento;
+
+    // Relación One-to-One: Un profesor puede ser asignado a un estudiante
+    @OneToOne
+    @JoinColumn(name = "prof_estudiante_asignado", unique = true, nullable = true)
+    private Estudiante estudianteAsignado;
 
 }
