@@ -12,9 +12,8 @@ public class CiudadanoService {
     @Inject
     private CiudadanoRepository ciudadanoRepository;
 
-     public void crearCiudadano(Ciudadano ciudadano) {
+    public void crearCiudadano(Ciudadano ciudadano) {
         this.ciudadanoRepository.crearCiudadano(ciudadano);
     }
-
 
 }
