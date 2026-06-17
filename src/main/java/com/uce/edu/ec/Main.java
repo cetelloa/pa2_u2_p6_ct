@@ -3,6 +3,7 @@ package com.uce.edu.ec;
 import com.uce.edu.ec.application.service.EstudianteService;
 import com.uce.edu.ec.application.service.ProfesorService;
 import com.uce.edu.ec.domain.model.Estudiante;
+import com.uce.edu.ec.domain.model.Profesor;
 
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
@@ -29,26 +30,28 @@ public class Main {
         @Override
         public int run(String... args) throws Exception {
 
-            // Profesor profesor = new Profesor();
-            // profesor.setNombre("Juan");
-            // profesor.setApellido("Pérez");
-            // profesor.setEmail("ceecthct");
-            // profesor.setEspecialidad("Matemáticas");
-            // profesor.setMateria("Álgebra");
-            // profesor.setSalario(1500.00);
-
-            
-            // this.profesorService.guardar(profesor);
-            
             Estudiante estudiante = new Estudiante();
-            estudiante.setNombre("María");
-            estudiante.setApellido("Gómez");
             estudiante.setCedula("1234567890");
-            estudiante.setFechaNacimiento(java.time.LocalDate.of(2000, 5, 15));
-            estudiante.setGenero("Femenino");
-    
+            estudiante.setNombre("Juan");
+            estudiante.setApellido("Pérez");
+            estudiante.setFechaNacimiento(java.time.LocalDate.of(2000, 1, 1));
+            estudiante.setGenero("Masculino");
 
-            this.estudianteService.guardar(estudiante);
+
+            Profesor profesor = new Profesor();
+            profesor.setNombre("María");
+            profesor.setApellido("González");
+            profesor.setEmail("cetelloa@uce.edu.ec");
+            profesor.setEspecialidad("Matemáticas");
+            profesor.setMateria("Álgebra");
+            profesor.setSalario(2500.0);
+            profesor.setGenero("Femenino");
+            profesor.setEstudianteAsignado(estudiante);
+
+            this.profesorService.guardar(profesor);
+
+
+            
             
             
             

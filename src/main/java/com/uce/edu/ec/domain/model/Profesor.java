@@ -2,6 +2,7 @@ package com.uce.edu.ec.domain.model;
 
 import java.time.LocalDate;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -54,8 +55,8 @@ public class Profesor {
     private LocalDate fechaNacimiento;
 
     // Relación One-to-One: Un profesor puede ser asignado a un estudiante
-    @OneToOne
-    @JoinColumn(name = "prof_estudiante_asignado", unique = true, nullable = true)
+    @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "prof_estudiante_asignado")
     private Estudiante estudianteAsignado;
 
 }
