@@ -16,4 +16,12 @@ public class CuentaService {
         this.cuentaRepository.insertarCuenta(cuenta);
     }
 
+    public void actualizarCuenta(Cuenta cuenta) {
+        this.cuentaRepository.actualizarCuenta(cuenta);
+    }
+
+    public Cuenta buscarCuentaPorNumero(String numeroCuenta) {
+        return this.cuentaRepository.buscarCuentaPorNumero(numeroCuenta);
+    }
+
 }

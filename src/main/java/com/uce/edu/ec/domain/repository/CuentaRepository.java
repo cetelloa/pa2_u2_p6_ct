@@ -6,4 +6,7 @@ public interface CuentaRepository {
 
     void insertarCuenta(Cuenta cuenta);
 
+    void actualizarCuenta(Cuenta cuenta);
+
+    Cuenta buscarCuentaPorNumero(String numeroCuenta);
 }

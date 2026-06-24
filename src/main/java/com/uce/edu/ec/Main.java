@@ -32,24 +32,37 @@ public class Main {
         @Override
         public int run(String... args) throws Exception {
 
-            Cuenta cuentaOrigen = new Cuenta();
-            cuentaOrigen.setNumeroCuenta("458952546");
+            // Cuenta cuentaOrigen = new Cuenta();
+            // cuentaOrigen.setNumeroCuenta("0960430290");
+            // cuentaOrigen.setSaldo(1000.0);
+            // this.cuentaService.insertarCuenta(cuentaOrigen);
 
-            Cuenta cuentaDestino = new Cuenta();
-            cuentaDestino.setNumeroCuenta("85215566");
+            // Cuenta cuentaDestino = new Cuenta();
+            // cuentaDestino.setNumeroCuenta("0968013828");
+            // cuentaDestino.setSaldo(800.0);
+            // this.cuentaService.insertarCuenta(cuentaDestino);
 
-            Transferencia t1 = new Transferencia();
-            t1.setCuentaOrigen(cuentaOrigen);
-            t1.setCuentaDestino(cuentaDestino);
-            t1.setMonto(3855.25);
+            // Saldo cuentas antes de la transferencia
+            Cuenta cuentaOrigen = this.cuentaService.buscarCuentaPorNumero("0960430290");
+            System.out.println("Saldo cuenta origen antes de la transferencia: " + cuentaOrigen.getSaldo());
 
-            cuentaOrigen.setTranferenciaDestino(List.of(t1));
-            cuentaDestino.setTranferenciaOrigen(List.of(t1));
+            Cuenta cuentaDestino = this.cuentaService.buscarCuentaPorNumero("0968013828");
+            System.out.println("Saldo cuenta destino antes de la transferencia: " + cuentaDestino.getSaldo());
 
-            this.cuentaService.insertarCuenta(cuentaOrigen);
-            this.cuentaService.insertarCuenta(cuentaDestino);
+            System.out.println(
+                    "Realizando transferencia de 200.00 desde la cuenta 0960430290 a la cuenta 0968013828...");
+            this.transferenciaService.insertarTransferencia(
+                    "0960430290",
+                    "0968013828", 200.00);
 
-            this.transferenciaService.insertarTransferencia(t1);
+            System.out.println("Transferencia realizada con éxito.");
+            
+            // Saldo cuentas después de la transferencia
+
+            System.out.println("Saldo cuenta origen después de la transferencia: " + 
+            this.cuentaService.buscarCuentaPorNumero("0960430290").getSaldo());
+            System.out.println("Saldo cuenta destino después de la transferencia: " + 
+            this.cuentaService.buscarCuentaPorNumero("0968013828").getSaldo());
 
             return 0;
 
